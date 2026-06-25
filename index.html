@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naiser Mojica Rodriguez — Auxiliar Contable y Financiero</title>
+<style>
+  :root{
+    --ink:#10131A;
+    --navy:#16243E;
+    --navy-soft:#1F3358;
+    --accent:#3D6FB4;
+    --accent-soft:#E3EAF3;
+    --slate:#5B6470;
+    --line:rgba(22,36,62,0.16);
+    --line-faint:rgba(22,36,62,0.08);
+    --bg:#FFFFFF;
+    --bg-soft:#F4F6F9;
+
+    --font-display: Georgia, 'Times New Roman', Times, serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: var(--accent); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+
+  :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .page{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 32px 20px;
+  }
+
+  .profile{
+    position: relative;
+    max-width: 980px;
+    margin: 0 auto;
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+
+  .profile__grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* ---------- Sidebar (identity / contact) ---------- */
+  .profile__id{
+    padding: 40px 28px;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .photo-frame{
+    position: relative;
+    width: 148px;
+    height: 148px;
+    border: 2px solid var(--navy);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--slate);
+  }
+  .photo-frame::before,
+  .photo-frame::after{
+    content:"";
+    position:absolute;
+    width:10px; height:10px;
+    border-top:2px solid var(--navy);
+    border-left:2px solid var(--navy);
+    top:-2px; left:-2px;
+  }
+  .photo-frame::after{
+    top:auto; left:auto;
+    bottom:-2px; right:-2px;
+    border-top:none; border-left:none;
+    border-bottom:2px solid var(--navy);
+    border-right:2px solid var(--navy);
+  }
+  .photo-frame svg{ width:40px; height:40px; opacity:.45; }
+  .photo-frame__placeholder{
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--slate);
+    padding: 0 8px;
+  }
+
+  .badge{
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: .02em;
+    color: var(--navy-soft);
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    line-height: 1.4;
+  }
+
+  .contact-list{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+  .contact-list li{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+  .contact-list svg{
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  .cta-group{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .btn{
+    display: block;
+    text-align: center;
+    padding: 11px 16px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: 1px solid var(--navy);
+    transition: background .15s ease, color .15s ease;
+  }
+  .btn--primary{
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn--primary:hover{
+    background: var(--navy-soft);
+    text-decoration: none;
+  }
+  .btn--ghost{
+    background: transparent;
+    color: var(--navy);
+  }
+  .btn--ghost:hover{
+    background: var(--accent-soft);
+    text-decoration: none;
+  }
+
+  /* ---------- Main column ---------- */
+  .profile__main{
+    padding: 40px 28px 44px;
+    position: relative;
+  }
+
+  .eyebrow{
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: 0.74rem;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+
+  .name{
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--navy);
+    font-size: clamp(2rem, 7vw, 2.9rem);
+    line-height: 1.08;
+    margin: 0 0 18px;
+  }
+
+  .bio{
+    color: var(--ink);
+    font-size: 1rem;
+    max-width: 56ch;
+    margin: 0 0 28px;
+  }
+
+  .divider{
+    height: 1px;
+    background: var(--line);
+    margin: 0 0 28px;
+  }
+
+  .section-label{
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-size: 0.78rem;
+    color: var(--slate);
+    margin: 0 0 16px;
+  }
+
+  /* Ledger-style line items */
+  .ledger-list{
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+  .ledger-list li{
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 0.96rem;
+  }
+  .ledger-list li:first-child{ padding-top: 0; }
+  .ledger-list__label{
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .ledger-list__leader{
+    flex: 1;
+    border-bottom: 1px dotted var(--line);
+    height: 0;
+    transform: translateY(-4px);
+  }
+  .ledger-list__check{
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+
+  /* Entrance */
+  @media (prefers-reduced-motion: no-preference){
+    .profile__id, .profile__main{
+      animation: rise .5s ease both;
+    }
+    .profile__main{ animation-delay: .08s; }
+    @keyframes rise{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+  }
+
+  /* ---------- Desktop layout ---------- */
+  @media (min-width: 860px){
+    .profile__grid{
+      grid-template-columns: 280px 1fr;
+    }
+    .profile__id{
+      border-bottom: none;
+      border-right: 1px solid var(--line);
+      padding: 48px 30px;
+    }
+    .profile__main{
+      padding: 48px 48px 52px;
+    }
+    .profile__main::before{
+      content:"";
+      position:absolute;
+      left:0; top:48px; bottom:52px;
+      width: 1px;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--line) 0px, var(--line) 4px,
+        transparent 4px, transparent 12px
+      );
+    }
+    .cta-group{ flex-direction: column; }
+  }
+
+  @media (min-width: 1000px){
+    .bio{ font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <section class="profile" aria-label="Perfil profesional de Naiser Mojica Rodriguez">
+    <div class="profile__grid">
+
+      <aside class="profile__id">
+        <div class="photo-frame">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+          </svg>
+          <span class="photo-frame__placeholder">[TU FOTO AQUÍ]</span>
+        </div>
+
+        <div class="badge">Tecnólogo en Gestión Contable y Financiera — SENA (2023)</div>
+
+        <ul class="contact-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"></path><path d="M4 6l8 7 8-7"></path></svg>
+            <a href="mailto:naicermojica17@gmail.com">naicermojica17@gmail.com</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l1.5 5L8 11a12 12 0 0 0 5 5l2-2.5 5 1.5v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"></path></svg>
+            <a href="tel:+573127750144">(+57) 312 7750144</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>
+            <span>Santa Marta, Magdalena, Colombia</span>
+          </li>
+        </ul>
+
+        <div class="cta-group">
+          <a class="btn btn--primary" href="https://wa.me/573127750144" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn btn--ghost" href="mailto:naicermojica17@gmail.com">Enviar correo</a>
+        </div>
+      </aside>
+
+      <div class="profile__main">
+        <p class="eyebrow">Auxiliar Contable y Financiero</p>
+        <h1 class="name">Naiser Mojica<br>Rodriguez</h1>
+
+        <p class="bio">
+          Soy Auxiliar Contable y Financiero con 3 años de experiencia llevando la contabilidad de empresas en logística y zonas francas. Me encargo de causación de costos y gastos, conciliaciones bancarias, facturación electrónica, nómina y presentación de impuestos. Trabajo con SIIGO Nube, SAP, SIIGO PYME y World Office para que tu información financiera esté siempre al día.
+        </p>
+
+        <div class="divider"></div>
+
+        <h2 class="section-label">Servicios</h2>
+        <ul class="ledger-list">
+          <li>
+            <span class="ledger-list__label">Causación de costos y gastos mensuales</span>
+            <span class="ledger-list__leader"></span>
+            <span class="ledger-list__check">✓</span>
+          </li>
+          <li>
+            <span class="ledger-list__label">Conciliaciones bancarias</span>
+            <span class="ledger-list__leader"></span>
+            <span class="ledger-list__check">✓</span>
+          </li>
+          <li>
+            <span class="ledger-list__label">Facturación electrónica y nómina (SIIGO Nube)</span>
+            <span class="ledger-list__leader"></span>
+            <span class="ledger-list__check">✓</span>
+          </li>
+          <li>
+            <span class="ledger-list__label">Informes y presentación de impuestos nacionales y municipales</span>
+            <span class="ledger-list__leader"></span>
+            <span class="ledger-list__check">✓</span>
+          </li>
+          <li>
+            <span class="ledger-list__label">Gestión de cartera y portal bancario</span>
+            <span class="ledger-list__leader"></span>
+            <span class="ledger-list__check">✓</span>
+          </li>
+          <li>
+            <span class="ledger-list__label">Software contable: SIIGO, SAP, World Office</span>
+            <span class="ledger-list__leader"></span>
+            <span class="ledger-list__check">✓</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+</body>
+</html>
